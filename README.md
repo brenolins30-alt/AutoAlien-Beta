@@ -6,8 +6,8 @@ App e plugin grátis para Mac que alinham gravações da mesma fonte feitas por 
 
 | Você usa | Baixe |
 |---|---|
-| **Pro Tools**, ou quer alinhar dois arquivos sem DAW | **[App AutoAlien 0.3.1](https://github.com/brenolins30-alt/AutoAlien-Beta/releases/download/v0.3.1/AutoAlien-0.3.1.zip)** |
-| **Ableton Live, Cubase, Reaper, Studio One, Logic, GarageBand** | **[Plugins VST3 e Audio Unit 0.3.1](https://github.com/brenolins30-alt/AutoAlien-Beta/releases/download/v0.3.1/AutoAlien-0.3.1-plugins.zip)** |
+| **Pro Tools**, ou quer alinhar dois arquivos sem DAW | **[App AutoAlien 0.3.3](https://github.com/brenolins30-alt/AutoAlien-Beta/releases/download/v0.3.3/AutoAlien-0.3.3.zip)** |
+| **Ableton Live, Cubase, Reaper, Studio One, Logic, GarageBand** | **[Plugins VST3 e Audio Unit 0.3.3](https://github.com/brenolins30-alt/AutoAlien-Beta/releases/download/v0.3.3/AutoAlien-0.3.3-plugins.zip)** |
 
 [Manual em PDF](Manual%20do%20AutoAlien.pdf)
 
@@ -17,17 +17,19 @@ App e plugin grátis para Mac que alinham gravações da mesma fonte feitas por 
 
 ## O que precisa
 
-- Mac com chip Apple (M1 ou mais novo). Não funciona em Mac com Intel nem em Windows.
+- Mac com chip Apple ou Intel. No Intel, só foi testado por emulação. Não funciona em Windows.
 - macOS 12 ou superior.
-- Para o botão **Align in Pro Tools**: Pro Tools aberto no mesmo Mac. Só foi testado no Pro Tools 26.11.2.
-- Para os plugins: DAW aberta no modo normal, sem Rosetta. Não existe versão VST2.
+- Para o botão **Align in Pro Tools**: Pro Tools 2025.6 ou mais novo, aberto no mesmo Mac. Só foi testado no 26.11.2.
+- Não existe versão VST2 dos plugins.
 
 ## Instalar o app
 
 1. Baixe o `.zip`, abra e arraste o **AutoAlien** para a pasta **Aplicativos**.
 2. Abra o AutoAlien. **O macOS vai bloquear**, porque o app ainda não tem a notarização da Apple. Feche o aviso.
 3. Vá em **Ajustes do Sistema > Privacidade e Segurança**, desça até o aviso sobre o AutoAlien e clique em **Abrir Mesmo Assim**. O botão fica disponível por cerca de uma hora depois da tentativa.
-4. Digite a sua senha do Mac e confirme. Isso só é preciso na primeira vez.
+4. Digite a sua senha do Mac e confirme. Isso só é preciso na primeira vez de cada versão.
+
+Já tem uma versão antiga? Feche o AutoAlien antes e, ao arrastar, escolha **Substituir**.
 
 A Apple explica esse passo [nesta página](https://support.apple.com/pt-br/guide/mac-help/mh40616/mac).
 
@@ -39,7 +41,9 @@ A Apple explica esse passo [nesta página](https://support.apple.com/pt-br/guide
    - Audio Unit (Logic, GarageBand): `~/Library/Audio/Plug-Ins/Components`
 3. Arraste para lá o `AutoAlien.vst3` ou o `AutoAlien.component`.
 4. Abra a DAW e mande procurar plugins de novo. No Ableton Live, ligue o VST3 em **Settings > Plug-Ins**.
-5. Procure **AutoAlien**. O fabricante aparece como **MUZAK**.
+5. Procure **AutoAlien**. O fabricante também aparece como **AutoAlien**.
+
+Se você usava a 0.3.1, a DAW vê este como um plugin novo. Nas sessões salvas com ela, insira o AutoAlien de novo e refaça o **Capture**.
 
 Se o macOS bloquear, libere em **Ajustes do Sistema > Privacidade e Segurança > Abrir Mesmo Assim**, como no app, e reabra a DAW.
 
@@ -47,11 +51,20 @@ Se o macOS bloquear, libere em **Ajustes do Sistema > Privacidade e Segurança >
 
 O Pro Tools não abre VST3 nem Audio Unit. Use o app ao lado dele:
 
-1. Deixe a pista da lapela **acima** da pista do boom.
-2. No Pro Tools, selecione o mesmo trecho nas duas pistas. Pode pegar vários clips.
-3. No AutoAlien, clique em **Align in Pro Tools**.
+1. Abra a sessão no Pro Tools e depois o AutoAlien. A luz na base da janela fica **verde**, com o nome da sessão.
+2. Deixe a pista da lapela **acima** da pista do boom.
+3. No Pro Tools, selecione o mesmo trecho nas duas pistas. Pode pegar vários clips.
+4. No AutoAlien, clique em **Align in Pro Tools**.
 
 O boom alinhado aparece em uma pista nova, no mesmo ponto da timeline. O original não muda. Confira a saída da pista nova, porque ela nasce com a saída padrão da sessão.
+
+### Se não funcionar
+
+Quando algo falha, a faixa da base fica **amarela** e diz o motivo. Os mais comuns:
+
+- **A luz não está verde:** a própria faixa diz se o Pro Tools está fechado, abrindo, sem responder ou sem sessão aberta.
+- **Pista sem saída ativa:** é comum em sessão que veio de outro estúdio. Escolha uma saída que exista ali, nas duas pistas.
+- **O Pro Tools não respondeu:** procure uma janela aberta nele e feche.
 
 ## Usar com dois arquivos
 
@@ -73,7 +86,7 @@ No Logic e no GarageBand, as pistas podem não se enxergar. Nesse caso, envie a 
 
 ## Contar um problema
 
-Abra uma [issue](https://github.com/brenolins30-alt/AutoAlien-Beta/issues/new/choose) (precisa de uma conta grátis no GitHub) e diga o que você fez, o que esperava e o que aconteceu. **Esta página é pública:** não anexe áudio, imagens nem nomes de projetos de clientes.
+Abra uma [issue](https://github.com/brenolins30-alt/AutoAlien-Beta/issues/new/choose) (precisa de uma conta grátis no GitHub) e diga o que você fez, o que esperava e o que aconteceu. Copie a mensagem da faixa da base, se houver. **Esta página é pública:** não anexe áudio, imagens nem nomes de projetos de clientes. O arquivo do botão **Show Log** pode conter nomes de clips e pistas, então não o publique aqui.
 
 ## Licença
 
