@@ -2,21 +2,27 @@
 
 # AutoAlien
 
-App grátis para Mac que alinha gravações da mesma fonte feitas por microfones diferentes, como boom e lapela. Ele corrige o atraso, inclusive quando o ator se move, a polaridade e, se você quiser, a fase por frequência.
+App e plugin grátis para Mac que alinham gravações da mesma fonte feitas por microfones diferentes, como boom e lapela. Corrige o atraso, inclusive quando o ator se move, a polaridade e, se você quiser, a fase por frequência.
 
-**[Baixar o AutoAlien 0.3.1](https://github.com/brenolins30-alt/AutoAlien-Beta/releases/download/v0.3.1/AutoAlien-0.3.1.zip)** · [Manual em PDF](Manual%20do%20AutoAlien.pdf)
+| Você usa | Baixe |
+|---|---|
+| **Pro Tools**, ou quer alinhar dois arquivos sem DAW | **[App AutoAlien 0.3.1](https://github.com/brenolins30-alt/AutoAlien-Beta/releases/download/v0.3.1/AutoAlien-0.3.1.zip)** |
+| **Ableton Live, Cubase, Reaper, Studio One, Logic, GarageBand** | **[Plugins VST3 e Audio Unit 0.3.1](https://github.com/brenolins30-alt/AutoAlien-Beta/releases/download/v0.3.1/AutoAlien-0.3.1-plugins.zip)** |
+
+[Manual em PDF](Manual%20do%20AutoAlien.pdf)
 
 ![Tela do AutoAlien](tela.png)
 
-> **É uma versão de teste.** Salve a sessão do Pro Tools antes de alinhar. O app foi testado com gravações artificiais, ainda não com gravações reais de set. É justamente aí que a sua ajuda conta.
+> **É uma versão de teste.** Salve a sessão do Pro Tools antes de alinhar. O AutoAlien foi testado com gravações artificiais, ainda não com gravações reais de set. Os plugins passaram em testes automáticos, mas ainda não foram usados em uma DAW de verdade. É justamente aí que a sua ajuda conta.
 
 ## O que precisa
 
-- Mac com chip Apple (M1 ou mais novo). Não funciona em Mac com Intel.
+- Mac com chip Apple (M1 ou mais novo). Não funciona em Mac com Intel nem em Windows.
 - macOS 12 ou superior.
 - Para o botão **Align in Pro Tools**: Pro Tools aberto no mesmo Mac. Só foi testado no Pro Tools 26.11.2.
+- Para os plugins: DAW aberta no modo normal, sem Rosetta. Não existe versão VST2.
 
-## Instalar
+## Instalar o app
 
 1. Baixe o `.zip`, abra e arraste o **AutoAlien** para a pasta **Aplicativos**.
 2. Abra o AutoAlien. **O macOS vai bloquear**, porque o app ainda não tem a notarização da Apple. Feche o aviso.
@@ -25,7 +31,21 @@ App grátis para Mac que alinha gravações da mesma fonte feitas por microfones
 
 A Apple explica esse passo [nesta página](https://support.apple.com/pt-br/guide/mac-help/mh40616/mac).
 
+## Instalar os plugins
+
+1. Baixe o `.zip` dos plugins, abra e feche a DAW.
+2. No Finder, abra o menu **Ir > Ir para a Pasta** e cole o endereço da pasta:
+   - VST3 (Ableton Live, Cubase, Reaper, Studio One): `~/Library/Audio/Plug-Ins/VST3`
+   - Audio Unit (Logic, GarageBand): `~/Library/Audio/Plug-Ins/Components`
+3. Arraste para lá o `AutoAlien.vst3` ou o `AutoAlien.component`.
+4. Abra a DAW e mande procurar plugins de novo. No Ableton Live, ligue o VST3 em **Settings > Plug-Ins**.
+5. Procure **AutoAlien**. O fabricante aparece como **MUZAK**.
+
+Se o macOS bloquear, libere em **Ajustes do Sistema > Privacidade e Segurança > Abrir Mesmo Assim**, como no app, e reabra a DAW.
+
 ## Usar com o Pro Tools
+
+O Pro Tools não abre VST3 nem Audio Unit. Use o app ao lado dele:
 
 1. Deixe a pista da lapela **acima** da pista do boom.
 2. No Pro Tools, selecione o mesmo trecho nas duas pistas. Pode pegar vários clips.
@@ -40,7 +60,16 @@ O boom alinhado aparece em uma pista nova, no mesmo ponto da timeline. O origina
 3. Dê **Play** em **Mix** e ligue e desligue o **Bypass** para comparar.
 4. Com o **Bypass** desligado, clique em **Export Aligned…** para gravar um arquivo novo.
 
-O [manual](Manual%20do%20AutoAlien.pdf) explica cada controle, gráfico e mensagem. Ele também fala do plugin para DAWs e do `Instalar.command`, que não fazem parte deste pacote de teste.
+O [manual](Manual%20do%20AutoAlien.pdf) explica cada controle, gráfico e mensagem. Ele cita um `Instalar.command`, que não vem nestes pacotes: siga a instalação desta página.
+
+## Usar como plugin
+
+1. Coloque o AutoAlien como **primeiro insert** na lapela e no boom.
+2. Na lapela, clique em **Reference**. No boom, deixe **Target**.
+3. Clique em **Capture**, toque o trecho e pare.
+4. No boom, clique em **Auto Align**.
+
+No Logic e no GarageBand, as pistas podem não se enxergar. Nesse caso, envie a lapela para o sidechain do AutoAlien no boom, como explica o manual.
 
 ## Contar um problema
 
